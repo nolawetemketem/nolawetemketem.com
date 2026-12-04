@@ -47,7 +47,8 @@ header {
     view-transition-name: media-content;
 } */
 
-#video-player {
+/* The project page's black player frame is what the clicked thumbnail morphs into. */
+.player {
     view-transition-name: media-content;
 }
 
@@ -128,7 +129,7 @@ header {
         grid-template-rows: auto;
         margin-top: calc(5 * var(--spacer));
     }
-    .media-fullscreen video {
+    .media-fullscreen .player {
         margin-left: auto;
         margin-right: auto;
     }
@@ -198,7 +199,7 @@ header {
         margin-top: calc(5 * var(--spacer));
         /* margin-top: 6%; */
     }
-    .media-fullscreen video {
+    .media-fullscreen .player {
         margin-left: auto;
         margin-right: auto
     }
@@ -242,7 +243,7 @@ header {
         margin-top: calc(5 * var(--spacer));
     }
 
-    .media-fullscreen video {
+    .media-fullscreen .player {
         margin-left: auto;
         margin-right: auto;
         /* margin-bottom: calc(5 * var(--spacer)); */
@@ -278,20 +279,15 @@ header {
         padding-top: calc(5 * var(--spacer));
         /* padding-bottom: calc(5 * var(--spacer)); */
         grid-auto-flow: row;
-        grid-template-columns: 60% 30%;
     }
 
-    /* .media-fullscreen video {} */
+    /* .media-fullscreen .player {} */
 
     .video-formater {
-        max-width: 60dvw;
          /* padding-top: calc(5 * var(--spacer)); */
         padding-bottom: calc(5 * var(--spacer));
     }
 
-    .desc {
-        max-width: 30dvw;
-    }
       
     .mobile-hidden {
         display: grid;
@@ -322,18 +318,11 @@ header {
         padding-top: calc(5 * var(--spacer));
         /* padding-bottom: calc(5 * var(--spacer)); */
         grid-auto-flow: row;
-        grid-template-columns: 60% 30%;
     }
 
-    /* .media-fullscreen video {} */
+    /* .media-fullscreen .player {} */
 
-    .video-formater {
-        max-width: 60dvw;
-    }
 
-    .desc {
-        max-width: 30dvw;
-    }
       
     .mobile-hidden {
         display: grid;
@@ -363,18 +352,11 @@ header {
 
       .media-fullscreen {
         grid-auto-flow: row;
-        grid-template-columns: 60% 30%;
         padding-top: calc(5 * var(--spacer));
         /* padding-bottom: calc(5 * var(--spacer)); */
     }
 
-    .media-fullscreen video {
-        max-width: 60dvw;
-    }
 
-    .desc {
-        max-width: 30dvw;
-    }
 
     /* .media-fullscreen {
         padding-left: 20%;
@@ -408,7 +390,7 @@ header {
 
     --primary-color: light-dark(#efefef, #323232);
     --low-contrast-color: light-dark(#cfcfcf, #505050);
-    --high-contrast-color: light-dark(#5e5e5e, #a9a9a9);
+    --high-contrast-color: light-dark(#5e5e5e, #b5b5b5);
 
     --high-contrast-color-transparent: light-dark(rgba(8, 8, 8, .2),rgba(8, 8, 8, .2));
     --high-contrast-color-transparent-hover: light-dark(rgba(145, 145, 145, 0.15), rgba(145, 145, 145, 0.15));
@@ -624,7 +606,7 @@ button {
 } 
 
 
-.media-fullscreen video {
+.media-fullscreen .player {
     overflow: visible;
     object-fit: contain;
 
@@ -639,7 +621,7 @@ button {
     transition: all 0.3s ease;
 }
 
-.media-fullscreen video:hover {
+.media-fullscreen .player:hover {
     /* box-shadow: 0 6px 20px var(--high-contrast-color-transparent-hover), 0 3px 10px var(--high-contrast-color-transparent-hover); */
     transition: all 0.3s ease;
     transform: translateY(-2px);
@@ -776,7 +758,7 @@ header, .media-scroller {
     width: 100%;
     max-width: 100%;
 }
-.media-fullscreen video {
+.media-fullscreen .player {
     display: block;
     box-sizing: border-box;
     width: min(85%, 100vh);
@@ -789,36 +771,276 @@ header, .media-scroller {
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.media-fullscreen video:hover {
+.media-fullscreen .player:hover {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-@media (min-width: 760px) {
-    .media-fullscreen {
-        margin-left: calc(.5 * var(--spacer));
-        /* margin-right: var(--spacer); */
-        grid-template-columns: minmax(0, 75%) minmax(0, 23%);
-    }
+/* Project name on each home card: fades in from the bottom on hover or keyboard focus. */
+.project-link {
+    position: relative;
 }
-/* Project page held sideways (or on desktop): the container is exactly one screen tall and centres
-   the video, so no margin or padding is needed to position it and the page never scrolls. */
-@media (orientation: landscape) {
-    #about .media-container {
-        display: grid;
-        align-items: center;
-        height: 100dvh;
-    }
-    #about .media-fullscreen, #about .video-formater {
-        margin-top: 0;
-        margin-bottom: 0;
-        padding-top: 0;
-        padding-bottom: 0;
-    }
+.project-name {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: calc(4 * var(--spacer)) var(--spacer) var(--spacer);
+    border-radius: 0 0 var(--radius) var(--radius);
+    /* Eased stops so the shade melts into the image with no visible top edge. */
+    background: linear-gradient(to bottom,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, .013) 8%,
+        rgba(0, 0, 0, .049) 17%,
+        rgba(0, 0, 0, .104) 26%,
+        rgba(0, 0, 0, .175) 35%,
+        rgba(0, 0, 0, .253) 44%,
+        rgba(0, 0, 0, .333) 53%,
+        rgba(0, 0, 0, .409) 63%,
+        rgba(0, 0, 0, .473) 74%,
+        rgba(0, 0, 0, .52) 86%,
+        rgba(0, 0, 0, .55) 100%);
+    color: #fff;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(60%);
+    transition: opacity .3s ease, transform .4s cubic-bezier(.2, 0, 0, 1);
+    pointer-events: none;
 }
+.project-link:hover .project-name, .project-link:focus-visible .project-name {
+    opacity: 1;
+    transform: none;
+}
+
+/* Home thumbnails that are still downloading stay hidden; slow ones get a black card with a loader,
+   then fade in from black (classes set by the inline script after the cards in index.html). */
+.project-link.loads-in {
+    background: #000;
+}
+.project-link.loads-in .media-element {
+    transition: opacity .6s ease;
+}
+.project-link.is-loading .media-element {
+    opacity: 0;
+}
+.project-link.loads-in::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid rgba(255, 255, 255, .2);
+    border-top-color: rgba(255, 255, 255, .8);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+.project-link.is-loading::before {
+    opacity: 1;
+    animation: spin .9s linear infinite;
+}
+
+/* Project page player: a black frame the thumbnail morphs into. It shows a loader until the
+   video's first frame is ready, then the video fades in. */
+.media-fullscreen .player {
+    position: relative;
+    background: #000;
+}
+.player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+.player.is-ready video {
+    opacity: 1;
+}
+.loader {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid rgba(255, 255, 255, .2);
+    border-top-color: rgba(255, 255, 255, .8);
+    border-radius: 50%;
+    animation: spin .9s linear infinite;
+    transition: opacity .3s ease;
+}
+.player.is-ready .loader {
+    opacity: 0;
+    animation: none;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Sound toggle: the waves draw in when unmuted, the cross draws in when muted. */
+.mute-toggle {
+    position: absolute;
+    right: var(--spacer);
+    bottom: var(--spacer);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .45);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.mute-toggle:hover {
+    background: rgba(0, 0, 0, .65);
+    transform: scale(1.06);
+}
+.mute-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+.mute-toggle svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.mute-toggle .speaker {
+    fill: currentColor;
+}
+.mute-toggle .wave, .mute-toggle .cross {
+    /* The gap is longer than the path, so a hidden stroke leaves no round-cap dot at its end. */
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset .25s ease;
+}
+.mute-toggle .wave + .wave {
+    transition-delay: .08s;
+}
+.mute-toggle .cross {
+    stroke-dashoffset: 1;
+}
+.mute-toggle.is-muted .wave {
+    stroke-dashoffset: 1;
+    transition-delay: 0s;
+}
+.mute-toggle.is-muted .cross {
+    stroke-dashoffset: 0;
+    transition-delay: .15s;
+}
+
+/* Project page, theater layout in every orientation: the video is centred and the
+   title and a <Back> ... <GitHub> row sit under it, exactly as wide as the video. The width is
+   capped by the screen height too, so video and row always fit without scrolling. */
+#about {
+    /* Space above the video and below the buttons. */
+    --edge: clamp(1rem, 5dvh, 3rem);
+    /* Room the description needs: title, a button-height gap, the buttons, plus the edges. */
+    --row-space: calc(2 * var(--edge) + 8rem);
+    --player-width: min(85vw, calc((100dvh - var(--row-space)) * 4 / 3));
+}
+/* The page is exactly one screen tall. The description fills whatever is left under the video,
+   so the title sits under the video and the buttons hug the bottom. */
+#about .media-container {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
+#about .media-fullscreen {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: auto 1fr;
+    margin: 0;
+    padding: var(--edge) 0;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: var(--spacer);
+    margin-left: 0;
+}
+#about .video-formater {
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+#about .media-fullscreen .player {
+    width: var(--player-width);
+    max-width: none;
+    max-height: none;
+    margin-left: auto;
+    margin-right: auto;
+}
+#about .desc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "title title"
+        "back repo";
+    grid-template-rows: auto 1fr;
+    align-items: end;
+    gap: var(--spacer);
+    /* At least one empty row, the height of a button, between the title and the buttons. */
+    row-gap: 2.5rem;
+    align-self: stretch;
+    width: var(--player-width);
+    max-width: none;
+    padding: 0;
+    backdrop-filter: none;
+}
+#about .desc:hover {
+    transform: none;
+}
+#about #project-title { grid-area: title; align-self: start; }
+#about #back-link { grid-area: back; }
+#about #repo-link { grid-area: repo; }
+#about .desc .pill { justify-content: center; }
+.project-title {
+    margin: 0;
+    max-inline-size: none;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-size: 1.35rem;
+    font-weight: normal;
+    color: var(--high-contrast-color);
+}
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    color: var(--high-contrast-color);
+    font-size: .95rem;
+}
+.pill svg {
+    width: 1rem;
+    height: 1rem;
+}
+#back-link svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* A button with nowhere to go keeps its shape, shadow and hover lift; only its colour is greyed out.
+   It has no href, so clicking it does nothing. */
+.pill[aria-disabled="true"] {
+    color: var(--low-contrast-color);
+    cursor: not-allowed;
+}
+
 @media (prefers-reduced-motion: reduce) {
     @view-transition { navigation: none; }
     .fade-in { animation: none; }
-    #video-player { view-transition-name: none; }
-    .btn, .btn:hover, .media-fullscreen video, .media-fullscreen video:hover {
+    .player { view-transition-name: none; }
+    .project-name, .player video, .mute-toggle, .mute-toggle path, .project-link.loads-in .media-element { transition: none; }
+    .btn, .btn:hover, .media-fullscreen .player, .media-fullscreen .player:hover {
         transition: none;
         transform: none;
     }

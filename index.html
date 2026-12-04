@@ -32,9 +32,7 @@
             addEventListener('pageswap', function (event) {
                 var project = event.activation && projectOf(event.activation.entry.url);
                 if (!project) return;
-                var image = document.querySelector('.project-link[data-project="' + project + '"] img');
                 store('selected-project', project);
-                if (image) store('poster-' + project, image.currentSrc);
                 if (event.viewTransition) nameThumbnail(project);
             });
             addEventListener('pagereveal', function (event) {
@@ -48,9 +46,6 @@
                     scroller.classList.remove('fade-in');
                 }
                 store('hasAnimated', 'true');
-                var player = document.getElementById('video-player');
-                var project = projectOf(location.href) || 'flock';
-                if (player && recall('poster-' + project)) player.poster = recall('poster-' + project);
             });
         })();
     </script>
@@ -88,10 +83,24 @@
     <div class="fade-in media-scroller" id="projects">
         <a class="project-link btn" href="about.html?v=flock" data-project="flock"><img class="media-element" src="/assets/projects/flock.png" alt="Flock"></a>
         <a class="project-link btn" href="about.html?v=adventuretime" data-project="adventuretime"><img class="media-element" src="/assets/projects/adventuretime.png" alt="Adventure Time"></a>
-        <a class="project-link btn" href="about.html?v=truth" data-project="truth"><img class="media-element" src="/assets/projects/truth.png" alt="Truth"></a>
+        <a class="project-link btn" href="about.html?v=i-am" data-project="i-am"><img class="media-element" src="/assets/projects/i-am.png" alt="I-Am"></a>
         <a class="project-link btn" href="about.html?v=valentinesdayfireworks" data-project="valentinesdayfireworks"><img class="media-element" src="/assets/projects/valentinesdayfireworks.png" alt="Valentine’s Day Fireworks"></a>
         <!-- <a class="project-link btn" href="about.html?v=thebigbangtheory" data-project="thebigbangtheory"><img class="media-element" src="/assets/projects/thebigbangtheory.png" alt="The Big Bang Theory"></a>
         <a class="project-link btn" href="about.html?v=octavia" data-project="octavia"><img class="media-element" src="/assets/projects/octavia.png" alt="Octavia"></a> -->
+        <script>
+            // Runs before first paint. A thumbnail that is not ready stays hidden; if it is still not
+            // ready after a moment, its card turns black with a loader and the image fades in from black
+            // when it arrives. Quick ones (cached or revalidated) just appear, with no fade.
+            document.querySelectorAll('#projects .project-link').forEach(function (link) {
+                var image = link.querySelector('img');
+                if (!image || image.complete) return;
+                link.classList.add('is-loading');
+                var slow = setTimeout(function () { link.classList.add('loads-in'); }, 150);
+                function done() { clearTimeout(slow); link.classList.remove('is-loading'); }
+                image.addEventListener('load', done, { once: true });
+                image.addEventListener('error', done, { once: true });
+            });
+        </script>
     </div>
 </body>
 </html>
