@@ -8,8 +8,7 @@ const assets = import.meta.glob<string>('/assets/projects/*.{mp4,mov,png}', {
 type Project = {
     title: string;
     video: string;
-    // Leave out when a project has no public repository; its GitHub button is then shown disabled.
-    repo?: string;
+    repo?: string; // Opitional GitHub repo
 };
 
 const projects: Record<string, Project> = {
@@ -25,7 +24,7 @@ function projectFor(key: string | null | undefined) {
     return key && Object.prototype.hasOwnProperty.call(projects, key) ? projects[key] : undefined;
 }
 
-// thumbnail naming and entrance animations for page transitions live in the inline <head> script of each page.
+// thumbnail naming and entrance animations for page transitions live in transitions.js
 
 // each card gets its project name, which slides up on hover.
 document.querySelectorAll<HTMLAnchorElement>('.project-link').forEach(link => {
@@ -38,8 +37,8 @@ document.querySelectorAll<HTMLAnchorElement>('.project-link').forEach(link => {
 });
 
 // Home: each page holds as many whole card rows as fit; 
-// scrolling snapping is page by page (see style.css),
-// dots at the top show the current page and jump to any page.
+//  - scrolling snapping is page by page (see style.css),
+//  - dots at the top show the current page and jump to any page.
 const scroller = document.querySelector<HTMLElement>('#projects');
 if (scroller) {
     const cards = Array.from(scroller.querySelectorAll<HTMLAnchorElement>('.project-link'));
@@ -65,7 +64,11 @@ if (scroller) {
             card.classList.remove('page-start');
         }
         // correct 4:3 card ratio's  fractions by rounding
-        for (const card of cards) card.style.height = `${Math.floor(card.getBoundingClientRect().height)}px`;
+        for (const card of cards) {
+            card.style.height = `${Math.floor(card.getBoundingClientRect().height)}px`;
+            // card.style.width = `${Math.floor(card.getBoundingClientRect().width)}px`;
+
+        }   
         scroller.style.paddingBottom = '';
         const rows: HTMLAnchorElement[][] = [];
         for (const card of cards) {
@@ -118,6 +121,7 @@ if (scroller) {
     };
 
     layout();
+
     let pending = 0;
     addEventListener('resize', () => {
         cancelAnimationFrame(pending);
@@ -133,14 +137,19 @@ if (background && document.documentElement.id === 'home') {
 }
 
 const player = document.querySelector<HTMLVideoElement>('#video-player');
-if (player) {
+const formatter = document.querySelector<HTMLDivElement>('#video-formatter');
+
+if (player && formatter) {
+    formatter.style.height = `${Math.floor(formatter.getBoundingClientRect().height)}px`;
+    formatter.style.width = `${Math.floor(formatter.getBoundingClientRect().width)}px`;
+
     const requested = new URLSearchParams(window.location.search).get('v');
     const key = projectFor(requested) ? requested! : 'flock';
     const project = projects[key]!;
     document.title = project.title;
 
     // loading animation until the first frame is ready, then video fades in.
-    const frame = player.closest<HTMLElement>('.player')!;
+    const frame = player.closest<HTMLElement>('#video-placeholder')!;
     const reveal = () => frame.classList.add('is-ready');
     player.addEventListener('loadeddata', reveal, { once: true });
     player.addEventListener('playing', reveal, { once: true });

@@ -3,7 +3,7 @@
 @import "open-props/normalize";
 
 
-#app-loading {
+.app-loading {
     display: none !important;
 }
        
@@ -47,8 +47,8 @@ header {
     view-transition-name: media-content;
 } */
 
-/* The project page's black player frame is what the clicked thumbnail morphs into. */
-.player {
+/* The project page's black video-placeholder frame is what the clicked thumbnail morphs into. */
+.video-placeholder {
     view-transition-name: media-content;
 }
 
@@ -129,7 +129,7 @@ header {
         grid-template-rows: auto;
         margin-top: calc(5 * var(--spacer));
     }
-    .media-fullscreen .player {
+    .media-fullscreen .video-placeholder {
         margin-left: auto;
         margin-right: auto;
     }
@@ -199,7 +199,7 @@ header {
         margin-top: calc(5 * var(--spacer));
         /* margin-top: 6%; */
     }
-    .media-fullscreen .player {
+    .media-fullscreen .video-placeholder {
         margin-left: auto;
         margin-right: auto
     }
@@ -243,11 +243,9 @@ header {
         margin-top: calc(5 * var(--spacer));
     }
 
-    .media-fullscreen .player {
+    .media-fullscreen .video-placeholder {
         margin-left: auto;
         margin-right: auto;
-        /* margin-bottom: calc(5 * var(--spacer)); */
-
     }
        
     .mobile-hidden {
@@ -281,9 +279,9 @@ header {
         grid-auto-flow: row;
     }
 
-    /* .media-fullscreen .player {} */
+    /* .media-fullscreen .video-placeholder {} */
 
-    .video-formater {
+    .video-formatter {
          /* padding-top: calc(5 * var(--spacer)); */
         padding-bottom: calc(5 * var(--spacer));
     }
@@ -320,7 +318,7 @@ header {
         grid-auto-flow: row;
     }
 
-    /* .media-fullscreen .player {} */
+    /* .media-fullscreen .video-placeholder {} */
 
 
       
@@ -606,7 +604,7 @@ button {
 } 
 
 
-.media-fullscreen .player {
+.media-fullscreen .video-placeholder {
     overflow: visible;
     object-fit: contain;
 
@@ -684,7 +682,7 @@ button {
     border-radius: calc(3*var(--radius));
 }
 
-#email svg  {
+.email svg  {
   padding: calc(.5 * var( --spacer));
 
   /* width: 40px; */
@@ -702,23 +700,23 @@ button {
     height: 36px;
 }
 
-#email:hover { 
+.email:hover { 
     background-color: var(--high-contrast-color);
 }
 
-#github:hover {
+.github:hover {
     background-color: var(--high-contrast-color);
 }
 
-#instagram:hover  {
+.instagram:hover  {
     background-color: var(--high-contrast-color);
 }
 
-#youtube:hover {
+.youtube:hover {
     background-color: var(--high-contrast-color);
 }
 
-#soundcloud:hover {
+.soundcloud:hover {
     background-color: var(--high-contrast-color);
 } */
 /* Keep layout independent of external normalization and intrinsic video sizes. */
@@ -736,13 +734,13 @@ header, .media-scroller {
     width: 100%;
     animation: none;
 }
-#back-btn {
+.back-btn {
     color: var(--high-contrast-color);
     text-decoration: none;
     padding: var(--spacer) 0;
 }
-#back-btn:hover { text-decoration: underline; }
-.project-link:focus-visible, #back-btn:focus-visible {
+.back-btn:hover { text-decoration: underline; }
+.project-link:focus-visible, .back-btn:focus-visible {
     outline: 2px solid var(--high-contrast-color);
     outline-offset: 4px;
 }
@@ -758,7 +756,7 @@ header, .media-scroller {
     width: 100%;
     max-width: 100%;
 }
-.media-fullscreen .player {
+.media-fullscreen .video-placeholder {
     display: block;
     box-sizing: border-box;
     width: min(85%, 100vh);
@@ -782,19 +780,16 @@ header, .media-scroller {
     position: absolute;
     /* Overlaps the card's bottom edge by a pixel (clipped by the card) so no seam can show under it. */
     inset: auto 0 -1px 0;
-    padding: 1.2em var(--spacer) calc(var(--spacer) + 1px);
+    padding: 1.1em var(--spacer) calc(var(--spacer) + 1px);
     border-radius: 0 0 var(--radius) var(--radius);
     /* The shade's height follows the text size (em), and it is dark enough for white text on
        bright thumbnails; eased stops melt it into the image with no visible top edge. */
     background: linear-gradient(to bottom,
         rgba(0, 0, 0, 0) 0%,
-        rgba(0, 0, 0, 0.01) 10%,
-        rgba(0, 0, 0, 0.05) 20%,
-        rgba(0, 0, 0, 0.14) 37%,
-
-        rgba(0, 0, 0, 0.32) 70%,
-        rgba(0, 0, 0, 0.45) 100%);
-    color: #fff;
+        rgba(0, 0, 0, 0.04) 35%,
+        rgba(0, 0, 0, 0.08) 70%,
+        rgba(0, 0, 0, 0.10) 100%);
+    color: #ffffff;
     font-size: 1rem;
     line-height: 1.2;
     opacity: 0;
@@ -814,30 +809,30 @@ header, .media-scroller {
 
 /* Home page is laid out in screen-tall pages of whole card rows (main.ts adds the spacing and marks
    the first cards of each page); scrolling snaps one page at a time. */
-html#home {
+html.page-home {
     scroll-snap-type: y mandatory;
     /* The page itself scrolls here, so hide its scrollbar like body's. */
     scrollbar-width: none;
 }
-html#home::-webkit-scrollbar {
+html.page-home::-webkit-scrollbar {
     display: none;
 }
 /* Only hover effects animate on cards; page spacing (margin) must apply instantly. */
-#home .project-link, #home .project-link:hover {
+.page-home .project-link, .page-home .project-link:hover {
     transition: transform .3s ease, box-shadow .3s ease;
 }
 /* The thumbnail covers the card completely, so the inherited backdrop blur adds nothing; while the
    card is lifted on hover its separately drawn layer could show as a line under the image. */
-#home .project-link {
+.page-home .project-link {
     backdrop-filter: none;
 }
-#home .project-link.page-start {
+.page-home .project-link.page-start {
     scroll-snap-align: start;
     scroll-snap-stop: always;
 }
 /* body would otherwise be its own (non-scrolling) scroll container and swallow the snap points;
    clip still hides sideways overflow without making it one. */
-#home body {
+.page-home body {
     overflow-x: clip;
     overflow-y: visible;
 }
@@ -916,13 +911,11 @@ html#home::-webkit-scrollbar {
     animation: spin .9s linear infinite;
 }
 
-/* Project page player: a black frame the thumbnail morphs into. It shows a loader until the
-   video's first frame is ready, then the video fades in. */
-.media-fullscreen .player {
+.media-fullscreen .video-placeholder {
     position: relative;
     background: #000;
 }
-.player video {
+.video-placeholder video {
     display: block;
     width: 100%;
     height: 100%;
@@ -930,7 +923,7 @@ html#home::-webkit-scrollbar {
     opacity: 0;
     transition: opacity .6s ease;
 }
-.player.is-ready video {
+.video-placeholder.is-ready video {
     opacity: 1;
 }
 .loader {
@@ -945,7 +938,7 @@ html#home::-webkit-scrollbar {
     animation: spin .9s linear infinite;
     transition: opacity .3s ease;
 }
-.player.is-ready .loader {
+.video-placeholder.is-ready .loader {
     opacity: 0;
     animation: none;
 }
@@ -1011,10 +1004,8 @@ html#home::-webkit-scrollbar {
     transition-delay: .15s;
 }
 
-/* Project page, theater layout in every orientation: the video is centred and the
-   title and a <Back> ... <GitHub> row sit under it, exactly as wide as the video. The width is
-   capped by the screen height too, so video and row always fit without scrolling. */
-#about {
+/* Project page, theater layout */
+.page-about {
     /* Space above the video and below the buttons. */
     --edge: clamp(1rem, 5dvh, 3rem);
     /* Room the description needs: title, a button-height gap, the buttons, plus the edges. */
@@ -1023,12 +1014,12 @@ html#home::-webkit-scrollbar {
 }
 /* The page is exactly one screen tall. The description fills whatever is left under the video,
    so the title sits under the video and the buttons hug the bottom. */
-#about .media-container {
+.page-about .media-container {
     display: flex;
     flex-direction: column;
     height: 100dvh;
 }
-#about .media-fullscreen {
+.page-about .media-fullscreen {
     flex: 1;
     min-height: 0;
     grid-template-rows: auto 1fr;
@@ -1039,20 +1030,20 @@ html#home::-webkit-scrollbar {
     row-gap: var(--spacer);
     margin-left: 0;
 }
-#about .video-formater {
+.page-about .video-formater {
     max-width: none;
     width: auto;
     margin: 0;
     padding: 0;
 }
-#about .media-fullscreen .player {
+.page-about .media-fullscreen .video-placeholder {
     width: var(--player-width);
     max-width: none;
     max-height: none;
     margin-left: auto;
     margin-right: auto;
 }
-#about .desc {
+.page-about .desc {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
@@ -1069,13 +1060,13 @@ html#home::-webkit-scrollbar {
     padding: 0;
     backdrop-filter: none;
 }
-#about .desc:hover {
+.page-about .desc:hover {
     transform: none;
 }
-#about #project-title { grid-area: title; align-self: start; }
-#about #back-link { grid-area: back; }
-#about #repo-link { grid-area: repo; }
-#about .desc .pill { justify-content: center; }
+.page-about .project-title { grid-area: title; align-self: start; }
+.page-about .back-link { grid-area: back; }
+.page-about .repo-link { grid-area: repo; }
+.page-about .desc .pill { justify-content: center; }
 .project-title {
     margin: 0;
     max-inline-size: none;
@@ -1099,7 +1090,7 @@ html#home::-webkit-scrollbar {
     width: 1rem;
     height: 1rem;
 }
-#back-link svg {
+.back-link svg {
     fill: none;
     stroke: currentColor;
     stroke-width: 2.2;
@@ -1116,8 +1107,8 @@ html#home::-webkit-scrollbar {
 @media (prefers-reduced-motion: reduce) {
     @view-transition { navigation: none; }
     .fade-in { animation: none; }
-    .player { view-transition-name: none; }
-    .project-name, .player video, .mute-toggle, .mute-toggle path, .project-link.loads-in .media-element, .page-dots button::before { transition: none; }
+    .video-placeholder { view-transition-name: none; }
+    .project-name, .video-placeholder video, .mute-toggle, .mute-toggle path, .project-link.loads-in .media-element, .page-dots button::before { transition: none; }
     .btn, .btn:hover, .media-fullscreen .player, .media-fullscreen .player:hover {
         transition: none;
         transform: none;

@@ -1,55 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" id="about" >
+<html lang="en" id="about" class="page-about">
 <head>
     <title>nolawetemketem</title>
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
-    <!-- <meta name="theme-color" content/>  -->
     <meta charset="utf-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-    <!-- PNG fallbacks for browsers without SVG favicon support (older Safari) and for iPhone home screens. -->
+    <!-- fallbacks for browsers without SVG favicon support (older Safari and iPhone home screens) -->
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32-light.png" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32-dark.png" media="(prefers-color-scheme: dark)">
     <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="/style.css">
     <link rel="expect" href="#video-player" blocking="render">
-    <script>
-        // page-transition setup: runs before first paint to never miss these events.
-        // keep in sync with index.html.
-        (function () {
-            function store(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
-            function recall(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
-            function projectOf(url) { try { return new URL(url).searchParams.get('v'); } catch (e) { return null; } }
-            // Exactly one element may carry the shared name; duplicates cancel the whole transition.
-            function nameThumbnail(project) {
-                document.querySelectorAll('.project-link').forEach(function (link) {
-                    var image = link.querySelector('img');
-                    if (image) image.style.viewTransitionName = link.dataset.project === project ? 'media-content' : 'none';
-                });
-            }
-            addEventListener('pageswap', function (event) {
-                var project = event.activation && projectOf(event.activation.entry.url);
-                if (!project) return;
-                store('selected-project', project);
-                if (event.viewTransition) nameThumbnail(project);
-            });
-            addEventListener('pagereveal', function (event) {
-                var scroller = document.querySelector('.media-scroller');
-                if (event.viewTransition) {
-                    var from = window.navigation && navigation.activation && navigation.activation.from;
-                    nameThumbnail((from && projectOf(from.url)) || recall('selected-project'));
-                    // Entrance animations would move elements while the browser is measuring them.
-                    document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.remove('fade-in'); });
-                } else if (scroller && recall('hasAnimated')) {
-                    scroller.classList.remove('fade-in');
-                }
-                store('hasAnimated', 'true');
-            });
-        })();
-    </script>
-    <script type="module" src="/main.ts"></script>
-    <!-- <meta name="theme-color" content="#000000"/>  -->
+    <script src="transitions.js"></script>
+    <script type="module" src="./src/main.ts"></script>
 </head>
 <body>
     <canvas id="background"></canvas>
@@ -60,45 +24,38 @@
              <path d="M812.7,789.28c1.74.94,2.76,1.92,1.63,4.03-1.93-.25-3.96-.51-6.2-.8.41-2.77,1.97-3.47,4.57-3.23Z"/>
             </svg>
         </a>
-        <a target="_blank" rel="noopener noreferrer" class="fade-in btn social" id="github" title="github"
-            href="https://github.com/nolawetemketem">
-            <svg viewBox="0 0 512 512" fill="currentColor">
-                <path d="M256.003 0C114.555 0 0 114.555 0 256.003c0 113.286 73.28 208.961 175.038 242.865 12.796 2.247 17.586-5.433 17.586-12.153 0-6.077-.309-26.225-.309-47.686-64.313 11.844-80.941-15.674-86.058-30.055-2.896-7.37-15.359-30.1-26.269-36.177-8.948-4.808-21.752-16.652-.31-16.961 20.168-.309 34.574 18.564 39.382 26.244 23.038 38.732 59.839 27.828 74.555 21.101 2.227-16.627 8.947-27.828 16.318-34.239-56.968-6.386-116.467-28.471-116.467-126.399 0-27.827 9.907-50.866 26.225-68.787-2.562-6.41-11.51-32.655 2.562-67.853 0 0 21.436-6.72 70.409 26.244 20.483-5.767 42.227-8.638 63.998-8.638 21.751 0 43.52 2.896 63.997 8.638 48.973-33.279 70.39-26.244 70.39-26.244 14.09 35.192 5.117 61.443 2.562 67.853 16.318 17.921 26.244 40.625 26.244 68.787 0 98.237-59.84 119.988-116.801 126.399 9.282 8.014 17.277 23.373 17.277 47.371 0 34.238-.309 61.751-.309 70.389 0 6.721 4.808 14.735 17.586 12.179C438.739 464.964 512 368.955 512 256.003 512 114.555 397.445 0 256.003 0z"/>
-            </svg>
-        </a>
-        <a target="_blank" rel="noopener noreferrer" class="fade-in btn social" id="email" title="email"
+        <a target="_blank" rel="noopener noreferrer" class="fade-in btn social email" title="email"
             href="mailto:nolawetemketem@gmail.com">
             <svg viewBox="0 -100 512 512" fill="currentColor">
                 <path d="M254.41 274.97l100.93-100.92 153.49 153.48H0l153.49-153.48 100.92 100.92zM5.84 0l248.57 248.56L502.98 0H5.84zM0 290.3l131.77-131.78L0 26.75V290.3zm512 12.61L367.61 158.52 512 14.14v288.77z"></path>
             </svg>
         </a>
     </header> -->
-    <!-- <header><a id="back-btn" href="/">← Back to projects</a></header> -->
     <div class="media-container">
         <div class="media-fullscreen">
-            <div class="video-formater">
-                <!-- Black frame that the thumbnail morphs into; the video fades in once its first frame is ready. -->
-                <div class="player">
+            <div id="video-formatter" class="video-formater">
+                <div id="video-placeholder" class="video-placeholder"> 
                     <video id="video-player" autoplay muted loop playsinline preload="auto"></video>
-                    <div class="loader" role="status" aria-label="Loading video"></div>
-                    <button type="button" class="mute-toggle is-muted" id="mute-toggle" aria-label="Unmute">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path class="speaker" d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/>
-                            <path class="wave" pathLength="1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/>
-                            <path class="wave" pathLength="1" d="M18 7a7 7 0 0 1 0 10"/>
-                            <path class="cross" pathLength="1" d="M16 9.5l5 5"/>
-                            <path class="cross" pathLength="1" d="M21 9.5l-5 5"/>
-                        </svg>
-                    </button>
+                    <div class="loader" role="status" aria-label="loading..">
+                </div>
+                <button type="button" class="mute-toggle is-muted" id="mute-toggle" aria-label="Unmute">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="speaker" d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/>
+                        <path class="wave" pathLength="1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/>
+                        <path class="wave" pathLength="1" d="M18 7a7 7 0 0 1 0 10"/>
+                        <path class="cross" pathLength="1" d="M16 9.5l5 5"/>
+                        <path class="cross" pathLength="1" d="M21 9.5l-5 5"/>
+                    </svg>
+                </button>
                 </div>
             </div>
             <div class="desc">
-                <a class="pill btn" id="back-link" href="./">
+                <a class="pill btn back-link" id="back-link" href="./">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
                     Back
                 </a>
                 <h1 class="project-title" id="project-title"></h1>
-                <a class="pill btn" id="repo-link" target="_blank" rel="noopener noreferrer">
+                <a class="pill btn repo-link" id="repo-link" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256.003 0C114.555 0 0 114.555 0 256.003c0 113.286 73.28 208.961 175.038 242.865 12.796 2.247 17.586-5.433 17.586-12.153 0-6.077-.309-26.225-.309-47.686-64.313 11.844-80.941-15.674-86.058-30.055-2.896-7.37-15.359-30.1-26.269-36.177-8.948-4.808-21.752-16.652-.31-16.961 20.168-.309 34.574 18.564 39.382 26.244 23.038 38.732 59.839 27.828 74.555 21.101 2.227-16.627 8.947-27.828 16.318-34.239-56.968-6.386-116.467-28.471-116.467-126.399 0-27.827 9.907-50.866 26.225-68.787-2.562-6.41-11.51-32.655 2.562-67.853 0 0 21.436-6.72 70.409 26.244 20.483-5.767 42.227-8.638 63.998-8.638 21.751 0 43.52 2.896 63.997 8.638 48.973-33.279 70.39-26.244 70.39-26.244 14.09 35.192 5.117 61.443 2.562 67.853 16.318 17.921 26.244 40.625 26.244 68.787 0 98.237-59.84 119.988-116.801 126.399 9.282 8.014 17.277 23.373 17.277 47.371 0 34.238-.309 61.751-.309 70.389 0 6.721 4.808 14.735 17.586 12.179C438.739 464.964 512 368.955 512 256.003 512 114.555 397.445 0 256.003 0z"/></svg>
                     GitHub
                 </a>
@@ -108,6 +65,3 @@
     </div>
 </body>
 </html>
- <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <use href="/assets/icons/about.svg"></use>
-                                </svg>-->

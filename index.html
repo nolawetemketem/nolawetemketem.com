@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" id="home">
+<html lang="en" id="home" class="page-home">
 <head>
     <title>nolawetemketem</title>
     <meta charset="utf-8">
-    <meta name="theme-color" content/>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
     <!-- PNG fallbacks for browsers without SVG favicon support (older Safari) and for iPhone home screens. -->
@@ -12,49 +11,15 @@
     <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
     <link rel="stylesheet" href="/style.css">
     <link rel="expect" href="#projects" blocking="render">
-    <script>
-        // page-transition setup: runs before first paint to never miss these events.
-        // keep in sync with about.html.
-        (function () {
-            function store(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
-            function recall(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
-            function projectOf(url) { try { return new URL(url).searchParams.get('v'); } catch (e) { return null; } }
-            //  card animation: media-content is a shared cross-doc view transition, 
-            function nameThumbnail(project) {
-                document.querySelectorAll('.project-link').forEach(function (link) {
-                    var image = link.querySelector('img');
-                    if (image) image.style.viewTransitionName = link.dataset.project === project ? 'media-content' : 'none';
-                });
-            }
-            addEventListener('pageswap', function (event) {
-                var project = event.activation && projectOf(event.activation.entry.url);
-                if (!project) return;
-                store('selected-project', project);
-                if (event.viewTransition) nameThumbnail(project);
-            });
-            addEventListener('pagereveal', function (event) {
-                var scroller = document.querySelector('.media-scroller');
-                if (event.viewTransition) {
-                    var from = window.navigation && navigation.activation && navigation.activation.from;
-                    nameThumbnail((from && projectOf(from.url)) || recall('selected-project'));
-                    // Entrance animations would move elements while the browser is measuring them.
-                    document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.remove('fade-in'); });
-                } else if (scroller && recall('hasAnimated')) {
-                    scroller.classList.remove('fade-in');
-                }
-                store('hasAnimated', 'true');
-            });
-        })();
-    </script>
-    <script type="module" src="/main.ts"></script>
+    <script src="transitions.js"></script>
+    <script type="module" src="./src/main.ts"></script>
 </head>
 <body>
     <canvas id="background"></canvas>
-    <script></script>
-    <div id="app-loading" aria-hidden="false">
+    <!-- <div class="app-loading" aria-hidden="false">
         <div class="app-loading__expression" role="status" aria-label="Loading regex101">
         </div>
-    </div>
+    </div> -->
     <div class="fade-in media-scroller" id="projects">
         <a class="project-link btn" href="about.html?v=flock" data-project="flock"><img class="media-element" src="/assets/projects/flock.png" alt="Flock"></a>
         <a class="project-link btn" href="about.html?v=adventuretime" data-project="adventuretime"><img class="media-element" src="/assets/projects/adventuretime.png" alt="Adventure Time"></a>
