@@ -15,8 +15,8 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="expect" href="#video-player" blocking="render">
     <script>
-        // Page-transition setup. Inline (unlike main.ts) so it runs before first paint and never misses these events.
-        // Keep in sync with the copy in index.html.
+        // page-transition setup: runs before first paint to never miss these events.
+        // keep in sync with index.html.
         (function () {
             function store(key, value) { try { sessionStorage.setItem(key, value); } catch (e) {} }
             function recall(key) { try { return sessionStorage.getItem(key); } catch (e) { return null; } }
