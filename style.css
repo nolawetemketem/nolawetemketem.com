@@ -781,31 +781,53 @@ header, .media-scroller {
 .project-name {
     position: absolute;
     inset: auto 0 0 0;
-    padding: calc(4 * var(--spacer)) var(--spacer) var(--spacer);
+    padding: 3em var(--spacer) var(--spacer);
     border-radius: 0 0 var(--radius) var(--radius);
-    /* Eased stops so the shade melts into the image with no visible top edge. */
+    /* The shade's height follows the text size (em), and it is dark enough for white text on
+       bright thumbnails; eased stops melt it into the image with no visible top edge. */
     background: linear-gradient(to bottom,
         rgba(0, 0, 0, 0) 0%,
-        rgba(0, 0, 0, .013) 8%,
-        rgba(0, 0, 0, .049) 17%,
-        rgba(0, 0, 0, .104) 26%,
-        rgba(0, 0, 0, .175) 35%,
-        rgba(0, 0, 0, .253) 44%,
-        rgba(0, 0, 0, .333) 53%,
-        rgba(0, 0, 0, .409) 63%,
-        rgba(0, 0, 0, .473) 74%,
-        rgba(0, 0, 0, .52) 86%,
-        rgba(0, 0, 0, .55) 100%);
+        rgba(0, 0, 0, 0.015) 8%,
+        rgba(0, 0, 0, 0.055) 17%,
+        rgba(0, 0, 0, 0.117) 26%,
+        rgba(0, 0, 0, 0.197) 35%,
+        rgba(0, 0, 0, 0.285) 44%,
+        rgba(0, 0, 0, 0.375) 53%,
+        rgba(0, 0, 0, 0.461) 63%,
+        rgba(0, 0, 0, 0.533) 74%,
+        rgba(0, 0, 0, 0.586) 86%,
+        rgba(0, 0, 0, 0.62) 100%);
     color: #fff;
     font-size: 1rem;
+    line-height: 1.2;
     opacity: 0;
     transform: translateY(60%);
     transition: opacity .3s ease, transform .4s cubic-bezier(.2, 0, 0, 1);
     pointer-events: none;
 }
+/* Card titles grow with the screen: 1rem on phones, 1.2rem from tablets up. */
+@media (min-width: 760px) {
+    .project-name { font-size: 1.1rem; }
+}
+
 .project-link:hover .project-name, .project-link:focus-visible .project-name {
     opacity: 1;
     transform: none;
+}
+
+/* Home page: vertical scrolling settles with a card at the top, below the page's top padding. */
+html#home {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: calc(5 * var(--spacer));
+}
+#home .project-link {
+    scroll-snap-align: start;
+}
+/* body would otherwise be its own (non-scrolling) scroll container and swallow the snap points;
+   clip still hides sideways overflow without making it one. */
+#home body {
+    overflow-x: clip;
+    overflow-y: visible;
 }
 
 /* Home thumbnails that are still downloading stay hidden; slow ones get a black card with a loader,
@@ -1032,7 +1054,7 @@ header, .media-scroller {
    It has no href, so clicking it does nothing. */
 .pill[aria-disabled="true"] {
     color: var(--low-contrast-color);
-    cursor: not-allowed;
+    /* cursor: not-allowed; */
 }
 
 @media (prefers-reduced-motion: reduce) {
