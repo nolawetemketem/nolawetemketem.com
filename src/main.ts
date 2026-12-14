@@ -122,8 +122,12 @@ if (scroller) {
 
     layout();
 
+    // a phone's address bar sliding in and out only changes the height; re-laying out then would move the snap points mid-swipe
     let pending = 0;
+    let laidOutWidth = innerWidth;
     addEventListener('resize', () => {
+        if (innerWidth === laidOutWidth) return;
+        laidOutWidth = innerWidth;
         cancelAnimationFrame(pending);
         pending = requestAnimationFrame(layout);
     });
@@ -140,9 +144,6 @@ const player = document.querySelector<HTMLVideoElement>('#video-player');
 const formatter = document.querySelector<HTMLDivElement>('#video-formatter');
 
 if (player && formatter) {
-    formatter.style.height = `${Math.floor(formatter.getBoundingClientRect().height)}px`;
-    formatter.style.width = `${Math.floor(formatter.getBoundingClientRect().width)}px`;
-
     const requested = new URLSearchParams(window.location.search).get('v');
     const key = projectFor(requested) ? requested! : 'flock';
     const project = projects[key]!;

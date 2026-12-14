@@ -119,11 +119,17 @@ export function startFireflies(canvas: HTMLCanvasElement) {
     applyScheme();
     darkScheme.addEventListener('change', applyScheme);
             
+    // sized from the canvas (100lvh), which keeps its size while a phone's address bar slides in and out
+    let size = '';
     const resize = () => {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
         const pixelRatio = Math.min(devicePixelRatio, 2);
+        if (`${width}x${height}@${pixelRatio}` === size) return;
+        size = `${width}x${height}@${pixelRatio}`;
         renderer.setPixelRatio(pixelRatio);
-        renderer.setSize(innerWidth, innerHeight, false);
-        camera.aspect = innerWidth / innerHeight;
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
         camera.updateProjectionMatrix();
         // update to fill new viewport with fireflies
         const halfHeight = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
