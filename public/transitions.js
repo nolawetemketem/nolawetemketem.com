@@ -1,5 +1,5 @@
-// home to about page-transition setup for :
-// - runs before first paint to never miss events.
+// The home <-> project page transitions: the thumbnail morphs into the video and back.
+// A plain script in <head>, so it's listening before the first paint and never misses an event.
 
 (function () {
 
@@ -14,7 +14,7 @@
         try { return new URL(url).searchParams.get('v'); } catch (e) { return null; } 
     }
 
-    //  assigns the shared cross-doc view transition name "media-content", 
+    // Only the chosen thumbnail is named media-content, the name it shares with the video frame.
     function nameThumbnail(project ) {
         document.querySelectorAll('.project-link').forEach(function (link) {
             var image = link.querySelector('img');
@@ -32,7 +32,7 @@
         if (event.viewTransition) {
             var from = window.navigation && navigation.activation && navigation.activation.from;
             nameThumbnail((from && projectOf(from.url)) || recall('selected-project'));
-            // Entrance animations would move elements while the browser is measuring them.
+            // The entrance animation would move the cards mid-morph.
             document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.remove('fade-in'); });
         } else if (scroller && recall('hasAnimated')) {
             scroller.classList.remove('fade-in');

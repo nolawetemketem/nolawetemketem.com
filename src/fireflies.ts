@@ -1,9 +1,7 @@
 import * as THREE from 'three';
 
-// Drifting Fireflies
-// wanders on its own path, 
-// glows on and off at its own pace with soft flashes.
-// moves on the GPU: CPU advances one time value per frame.
+// Fireflies behind the home page: each wanders its own path and glows on and off at its own pace.
+// All the motion runs on the GPU; the CPU only moves the clock forward each frame.
 
 const vertexShader = /* glsl */ `
     uniform float uTime;
@@ -24,7 +22,7 @@ const vertexShader = /* glsl */ `
         vec4 viewPosition = modelViewMatrix * vec4(base + drift, 1.0);
         gl_Position = projectionMatrix * viewPosition;
 
-        // A slow wave, gentle swell and fade.
+        // Glow: a slow wave, sharpened into a brief flash.
         float wave = 0.5 + 0.5 * sin(t * aBlink.x + aBlink.y);
         vGlow = pow(wave, aBlink.z);
 
@@ -54,7 +52,7 @@ export function startFireflies(canvas: HTMLCanvasElement) {
     try {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
     } catch {
-        return; // No WebGL
+        return; // no WebGL, no fireflies
     }
     renderer.setClearColor(0x000000, 0);
 
@@ -74,9 +72,9 @@ export function startFireflies(canvas: HTMLCanvasElement) {
         ], i * 3);
 
         blinks.set([
-            0.35 + Math.random() * 0.9,     // speed: how often?
-            Math.random() * Math.PI * 2,    // phase: timing (avoids pulsing together)
-            4 + Math.random() * 6,          // sharpness: speed of flash
+            0.35 + Math.random() * 0.9,     // speed: how often it glows
+            Math.random() * Math.PI * 2,    // phase: so they don't all pulse together
+            4 + Math.random() * 6,          // sharpness: how brief the flash is
             22 + Math.random() * 26,        // size: glow diameter
         ], i * 4);
     }
@@ -103,10 +101,10 @@ export function startFireflies(canvas: HTMLCanvasElement) {
     });
 
     const points = new THREE.Points(geometry, material);
-    points.frustumCulled = false; // Positions are computed in the shader, so bounds are unknown.
+    points.frustumCulled = false; // positions come from the shader, so three.js can't know the bounds
     scene.add(points);
 
-    // color of flies
+    // Yellow-green light that adds up on dark; amber painted on light, where added light would wash out.
     const darkScheme = matchMedia('(prefers-color-scheme: dark)');
     const applyScheme = () => {
         const dark = darkScheme.matches;
@@ -119,27 +117,27 @@ export function startFireflies(canvas: HTMLCanvasElement) {
     applyScheme();
     darkScheme.addEventListener('change', applyScheme);
             
-    // sized from the canvas (100lvh), which keeps its size while a phone's address bar slides in and out
+    // Sized from the canvas, which is 100lvh so the address bar never resizes it. It's blurred, so one
+    // pixel per CSS pixel looks the same and draws far fewer.
     let size = '';
     const resize = () => {
         const width = canvas.clientWidth;
         const height = canvas.clientHeight;
-        const pixelRatio = Math.min(devicePixelRatio, 2);
+        const pixelRatio = 1;
         if (`${width}x${height}@${pixelRatio}` === size) return;
         size = `${width}x${height}@${pixelRatio}`;
         renderer.setPixelRatio(pixelRatio);
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
-        // update to fill new viewport with fireflies
+        // Spread them over the whole screen.
         const halfHeight = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
         material.uniforms.uSpread!.value.set(halfHeight * camera.aspect * 1.1, halfHeight * 1.1);
         material.uniforms.uPixelRatio!.value = pixelRatio;
     };
     resize();
-    addEventListener('resize', resize);
 
-    // reduced motion:  still frame 
+    // Reduced motion: one still frame.
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const start = performance.now() - Math.random() * 60000;
     const render = () => {
@@ -156,5 +154,11 @@ export function startFireflies(canvas: HTMLCanvasElement) {
     };
     applyMotion();
     reduceMotion.addEventListener('change', applyMotion);
-    addEventListener('resize', () => { if (reduceMotion.matches) render(); });
+    // A ResizeObserver, because a phone's resize event can carry the pre-rotation size and stretch the canvas.
+    const onResize = () => {
+        resize();
+        if (reduceMotion.matches) render();
+    };
+    new ResizeObserver(onResize).observe(canvas);
+    addEventListener('resize', onResize);
 }

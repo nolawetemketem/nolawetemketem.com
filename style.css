@@ -1,12 +1,6 @@
-/* Bundled locally: remote imports delayed every page's first paint, which made transitions slow or skipped. */
+/* Bundled locally: loading these remotely delayed the first paint and broke the transitions. */
 @import "open-props/style";
 @import "open-props/normalize";
-
-
-.app-loading {
-    display: none !important;
-}
-       
 
 @view-transition {
     navigation: auto;
@@ -17,18 +11,7 @@
     animation-timing-function: cubic-bezier(.2, 0, 0, 1);
 }
 
-/* Same header on both pages, so it stays put instead of cross-fading. */
-header {
-    view-transition-name: site-header;
-}
-
-::view-transition-old(site-header), ::view-transition-new(site-header) {
-    animation: none;
-    mix-blend-mode: normal;
-}
-
-/* The default cross-fade blends both pages additively, which briefly washes out the dark background.
-   Instead the old page stays solid and the new one fades in over it. */
+/* The old page stays solid and the new one fades in over it (the default blend washes out dark mode). */
 ::view-transition-old(root) {
     animation: none;
     mix-blend-mode: normal;
@@ -39,15 +22,7 @@ header {
     mix-blend-mode: normal;
 }
 
-/* ::view-transition-group(root) {
-    animation: none;
-} */
-
-/* #test-img {
-    view-transition-name: media-content;
-} */
-
-/* The project page's black video-placeholder frame is what the clicked thumbnail morphs into. */
+/* The clicked thumbnail morphs into this frame. */
 .video-placeholder {
     view-transition-name: media-content;
 }
@@ -57,7 +32,6 @@ header {
     overflow: clip;
 }
 
-/* Both snapshots fill the morphing box; the old one stays solid while the new one fades in over it. */
 ::view-transition-old(media-content), ::view-transition-new(media-content) {
     mix-blend-mode: normal;
     height: 100%;
@@ -77,18 +51,14 @@ header {
 }
 
 @keyframes fadeInUp {
-  0% {
-    transform: translateY(3rem);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0%);
-    opacity: 1;
-  }
+    from {
+        transform: translateY(3rem);
+        opacity: 0;
+    }
 }
 
 .fade-in {
-   animation: 1.5s fadeInUp cubic-bezier(0, 0, 0, 1);; 
+    animation: 1.5s fadeInUp cubic-bezier(0, 0, 0, 1);
 }
 
 @font-face {
@@ -109,550 +79,104 @@ header {
     font-weight: bold;
 }
 
-/* Extra small devices */
-@media only screen and (max-width: 430px) {
-
-    .media-scroller {
-        padding-left: calc(2 * var(--spacer));
-        padding-right: calc(2 * var(--spacer));
-    }
-
-    .media-element {
-        width: 100%;
-        inline-size: 100%; 
-        aspect-ratio: 21 / 9;
-        object-fit: cover;
-    }
-
-    .media-fullscreen {
-        grid-auto-flow: row;
-        grid-template-rows: auto;
-        margin-top: calc(5 * var(--spacer));
-    }
-    .media-fullscreen .video-placeholder {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .desc {
-    /*  backdrop-filter: blur(2px); */
-    /*  margin-left: auto;
-        margin-right: auto; 
-        margin-top: auto;
-        margin-bottom: auto;
-        height: fit-content;
-        max-height: 100%; 
-        backdrop-filter: blur(24px);
-        height: 100%; 
-        */
-
-        /* min-height: 14dvh; */
-        flex-grow: 1;
-        /* background-color: var(--primary-color); */
-        z-index: 100;
-        /* width: 100%; */
-        bottom: 0;
-        padding: calc(1.5* var(--spacer));
-        /* padding-bottom: 50rem; */
-
-        isolation: isolate;
-        justify-content: flex-start; 
-
-        display: grid; 
-        grid-auto-flow: column;
-        grid-template-columns: auto;
-        /* background: transparent; */
-    }
-
-    .mobile-hidden {
-        display: none;
-    }
-
-    header {
-        /* padding-left: calc(1 * var(--spacer));
-        padding-right: calc(.5 * var(--spacer)); */
-    }
-
-    .social {
-        margin: calc(.5 * var(--spacer));
-    }
-}
-
-/* Small devices */
-@media only screen and (min-width: 430px) {
-
-    .media-scroller {
-        padding-left: calc(2 * var(--spacer)) ;
-        padding-right: calc(2 * var(--spacer)) ;
-    }
-
-    .media-element {
-        width: 100%;
-        inline-size: 100%; 
-        aspect-ratio: 21 / 9;
-        object-fit: cover;
-    }
-
-    .media-fullscreen {
-        grid-auto-flow: row;
-        grid-template-rows: auto;
-        margin-top: calc(5 * var(--spacer));
-        /* margin-top: 6%; */
-    }
-    .media-fullscreen .video-placeholder {
-        margin-left: auto;
-        margin-right: auto
-    }
-   
-
-    /* .mobile-hidden {
-        display: none;
-    } */
-
-    header {
-        padding-left: calc(1.5 * var(--spacer));
-        padding-right: calc(1 * var(--spacer));
-    }
-
-
-    .social {
-        margin: calc(.75 * var(--spacer));
-    }
-}
-
-/* Medium devices */
-@media only screen and (min-width: 500px) {
-
-    
-    .media-scroller {
-        grid-template-columns:repeat(2, auto);
-        /* grid-auto-columns:100dvw;
-        grid-template-rows: (1, 100%); */
-    }
-
-    .media-element {
-        width: 100%;
-        inline-size: 100%; 
-        aspect-ratio: 21 / 9;
-        object-fit: cover;
-    }
-
-    .media-fullscreen {
-        grid-auto-flow: row;
-        grid-template-rows: auto;
-        margin-top: calc(5 * var(--spacer));
-    }
-
-    .media-fullscreen .video-placeholder {
-        margin-left: auto;
-        margin-right: auto;
-    }
-       
-    .mobile-hidden {
-        display: none;
-    }
-
-    header {
-        /* padding-left: calc(1.5 * var(--spacer));
-        padding-right: calc(2 * var(--spacer)); */
-    }
-
-    .social {
-        margin: calc(.75 * var(--spacer));
-    }
-} 
-
-/* Large devices */
-@media only screen and (min-width: 760px) {
-    
-    .media-scroller {
-        padding-left: 12%;
-        padding-right: 12%;
-        grid-template-columns:repeat(2,auto);
-        /* grid-auto-columns:100dvw;
-        grid-template-rows: (1, 100%); */
-    }
-  
-    .media-fullscreen {
-        padding-top: calc(5 * var(--spacer));
-        /* padding-bottom: calc(5 * var(--spacer)); */
-        grid-auto-flow: row;
-    }
-
-    /* .media-fullscreen .video-placeholder {} */
-
-    .video-formatter {
-         /* padding-top: calc(5 * var(--spacer)); */
-        padding-bottom: calc(5 * var(--spacer));
-    }
-
-      
-    .mobile-hidden {
-        display: grid;
-    }
-
-    header {
-     /* padding-left: calc(2 * var(--spacer));
-        padding-right: calc(2 * var(--spacer)); */
-    }
-
-    .social {
-        margin: calc(var(--spacer));
-    }
-}
-
-/* Large devices */
-@media only screen and (min-width: 992px) {
-    
-    .media-scroller {
-        padding-left: 15%;
-        padding-right: 15%;
-        grid-template-columns: repeat(2,auto);
-        /* grid-auto-columns:100dvw;
-        grid-template-rows: (1, 100%); */
-    }
-
-    .media-fullscreen {
-        padding-top: calc(5 * var(--spacer));
-        /* padding-bottom: calc(5 * var(--spacer)); */
-        grid-auto-flow: row;
-    }
-
-    /* .media-fullscreen .video-placeholder {} */
-
-
-      
-    .mobile-hidden {
-        display: grid;
-    }
-
-    header {
-        /* padding-left: calc(1 * var(--spacer));
-        padding-right: calc(1 * var(--spacer)); */
-    }
-
-    .social {
-        margin: calc(var(--spacer));
-    }
-}
-
-/* Extra large devices */
-@media only screen and (min-width: 1100px) {
-
-    .media-scroller {
-        padding-left: 20%;
-        padding-right: 20%;
-        grid-template-columns:repeat(2,auto);
-        /* grid-auto-columns:100dvw;
-       
-        grid-template-rows: (1, 100%); */
-    }
-
-      .media-fullscreen {
-        grid-auto-flow: row;
-        padding-top: calc(5 * var(--spacer));
-        /* padding-bottom: calc(5 * var(--spacer)); */
-    }
-
-
-
-    /* .media-fullscreen {
-        padding-left: 20%;
-        padding-right: 20%;
-    } */
-
-    /* .media-fullscreen {
-        /* padding: 10%; */
-
-    .mobile-hidden {
-        display: grid;
-    }
-
-    header {
-        padding-left: calc(1 * var(--spacer));
-        padding-right: calc(1 * var(--spacer));
-    }
-
-    .social {
-        margin: calc(var(--spacer));
-    }
-}
-
 * {
     letter-spacing: .1px;
 }
 
 :root {
-    color-scheme: light dark; 
-    /* Syntax: light-dark(light-color, dark-color) */
+    color-scheme: light dark;
 
     --primary-color: light-dark(#efefef, #323232);
     --low-contrast-color: light-dark(#cfcfcf, #505050);
     --high-contrast-color: light-dark(#5e5e5e, #b5b5b5);
 
-    --high-contrast-color-transparent: light-dark(rgba(8, 8, 8, .2),rgba(8, 8, 8, .2));
-    --high-contrast-color-transparent-hover: light-dark(rgba(145, 145, 145, 0.15), rgba(145, 145, 145, 0.15));
-
-    
-    --secondary-color: light-dark(rgb(195, 195, 195), rgb(195, 195, 195));
-    --tertiary-color: light-dark(#d2e8ff, rgb(126, 126, 126));
+    --high-contrast-color-transparent: light-dark(rgba(90, 90, 90, 0.2), rgba(90, 90, 90, 0.2));
+    --high-contrast-color-transparent-hover: light-dark(rgba(90, 90, 90, 0.15), rgba(90, 90, 90, 0.2));
 
     --spacer: .75rem;
-    --buttonspacer: .5rem;
     --radius: .75rem;
-    --line: 1px;
+
+    /* The side margins of the home page's cards. The project page's video is as wide as the cards. */
+    --page-inset: calc(2 * var(--spacer));
+}
+@media (min-width: 760px) {
+    :root { --page-inset: 12vw; }
+}
+@media (min-width: 992px) {
+    :root { --page-inset: 15vw; }
+}
+@media (min-width: 1100px) {
+    :root { --page-inset: 20vw; }
 }
 
 html {
     view-transition-name: root;
-
     background-color: var(--primary-color);
     color: var(--high-contrast-color);
     font-family: continuum;
-    /* box-sizing: border-box; */
-   
     -webkit-locale: en;
     max-width: 100dvw;
-    overflow-x: hidden; 
+    overflow-x: hidden;
 }
 
-/* html::-webkit-scrollbar {  */
-    /* Older Safari and Chromium */
-    /* display: none;   */
-/* } */
-
 canvas {
-    /* view-transition-name: ignore-canvas; */
-
-    overflow-x: hidden;
-    overflow-y: hidden;
-    margin: 0;
     position: fixed;
-    width: 100dvw;
-    height: 100lvh;
-    /* max-width: 100dvw; */
     top: 0;
     left: 0;
     z-index: -9999;
     display: block;
+    width: 100dvw;
+    height: 100lvh;
+    margin: 0;
+    overflow: hidden;
 }
 
 body {
-    /* width:100%; */
-    /* overflow-x: auto; */
     overflow-x: hidden;
     overflow-y: auto;
     margin: 0;
     max-width: 100%;
-    min-height:100%;
-
-    /* Internet Explorer 10+ */
-    -ms-overflow-style: none; 
-    /* Firefox, Safari 18.2+, Chromium 121+ */
-    scrollbar-width: none; 
+    min-height: 100%;
+    scrollbar-width: none;
 }
 
-body::-webkit-scrollbar { 
+body::-webkit-scrollbar {
     /* Older Safari and Chromium */
-    display: none;  
-}
-
-header { 
-    /* backdrop-filter: blur(4px);
-    background-color: rgb(50, 50, 50,.1); */
-    z-index: 1000;
-    /* background: transparent; */
-    position:fixed;
-    align-items: center;
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-columns: 1fr auto;
-    /* grid-template-columns: ; */
-
-    width: 100dvw;
-    top: 0;
-    isolation: isolate;
-    justify-content: flex-start; 
-   
-    padding-top: calc(var(--spacer));
-    padding-bottom: calc( var(--spacer));
-    /* padding-left: calc(2 * var(--spacer));
-    padding-right: calc(2 * var(--spacer)); */
-    /* align-items:end;  */
-    z-index: 2;
-}
-
-h4 { 
-    display: inline;
-    padding-top: calc(1 * var(--spacer));
-}
-
-.logotype {
-  /* display: inline-flex; */
-  display: block;
-  align-items: center;
-  gap: 5px;
-  text-decoration: none;
-  color: inherit;
-
-  z-index: 100;
-  justify-content:center;
-  color: var(--high-contrast-color);
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: calc(3*var(--radius));
-}
-
-
-.logotype:hover {
-    /* backdrop-filter: blur(12px); */
-
-    /* box-shadow: 0 6px 20px var(--high-contrast-color-transparent-hover), 0 3px 10px var(--high-contrast-color-transparent-hover); */
-    transform: translateY(-4px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-}
-
-.logo-svg {
-  /* padding-top: 4px; */
-  transform: translateX(6px);
-  transform: translateY(4px);
-  height: 50px;  /* change this to scale the logo */
-  /* width: auto; */
-}
-
-.logo-svg path {
-  fill: currentColor;
-}
-
-.logo-text{
-    font-size: 1.5rem;
-}
-
-.logo-text:hover {
-    transform: translateY(-4px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: none;
 }
 
 button {
     background: transparent;
 }
 
-/* @keyframes appear {
-    from {
-        opacity: .25;
-        transform: translateY(-20px); 
-    } 
-    to {
-        opacity: 1;
-        transform: translateY(0px); 
-    }
-} */
-
-
 .media-scroller {
-
-    width: 100dvw;
-    padding-top: calc(5 * var(--spacer));
-    padding-bottom: calc(2 * var(--spacer));
+    box-sizing: border-box;
+    width: 100%;
+    padding: calc(5 * var(--spacer)) var(--page-inset) calc(2 * var(--spacer));
     display: grid;
     grid-auto-flow: row;
     gap: calc(1.25 * var(--spacer));
-    /* justify-content: center; */
     align-items: center;
+}
+@media (min-width: 500px) {
+    .media-scroller { grid-template-columns: repeat(2, auto); }
 }
 
 .media-element {
-    width: auto;
+    display: block;
+    width: 100%;
     aspect-ratio: 4 / 3;
-    flex-wrap: wrap;
+    object-fit: cover;
     border-radius: var(--radius);
-    animation: scrollAnimate linear both;
-    animation-timeline: view(); 
-    animation-range: entry 0% entry 100%;
-     
     position: relative;
     text-align: center;
     color: white;
 }
 
-.media-element img {
-    z-index: 100;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    /* display: block;
-    aspect-ratio: 16 / 9; */
-    border-radius: var(--radius);
-    object-fit: cover; 
-    box-sizing: border-box;
-}
-
-.media-container {
-    width: 100%;
-    height: 100%; 
-}
-
-.media-fullscreen {
-    display: grid;
-    width: 100%;
-    height: 100%;
-    max-width:100dvw; 
-
-    max-height:100%;
-} 
-
-
-.media-fullscreen .video-placeholder {
-    overflow: visible;
-    object-fit: contain;
-
-    /* box-shadow: 0 4px 10px var(--high-contrast-color-transparent), 0 2px 5px var(--high-contrast-color-transparent); */
-    box-shadow: 0 6px 20px var(--high-contrast-color-transparent-hover), 0 3px 10px var(--high-contrast-color-transparent-hover);
-    border-radius: var(--radius);
-    
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    /* max-height: 75dvh; */
-    max-width: 85%;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.media-fullscreen .player:hover {
-    /* box-shadow: 0 6px 20px var(--high-contrast-color-transparent-hover), 0 3px 10px var(--high-contrast-color-transparent-hover); */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    transform: translateY(-2px);
-}
-
-.desc {
-    color: var(--high-contrast-color);
-    font-size:14px;
-    text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    max-height: max-content; 
-   
-    padding: calc(4 * var(--spacer));
-    backdrop-filter: blur(12px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.desc:hover {
-
-    /* box-shadow: 0 6px 20px var(--high-contrast-color-transparent-hover), 0 3px 10px var(--high-contrast-color-transparent-hover); */
-    transform: translateY(-2px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    /* cursor: pointer; */
-}
-
-
 .btn {
     backdrop-filter: blur(2px);
-
-    /* background-color: var(--primary-color); */
     box-shadow: 0 2px 8px var(--high-contrast-color-transparent), 0 1px 4px var(--high-contrast-color-transparent);
-    /* border: var(--line) solid var(--low-contrast-color); */
     overflow: hidden;
-  
-    /* display: flex; */
     align-items: center;
     justify-content: center;
     text-decoration: none;
@@ -660,128 +184,27 @@ button {
 }
 
 .btn:hover {
-    /* backdrop-filter: blur(12px); */
-
     box-shadow: 0 6px 20px var(--high-contrast-color-transparent-hover), 0 3px 10px var(--high-contrast-color-transparent-hover);
     transform: translateY(-4px);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
 }
 
-.social {
-    z-index: 100;
-    padding: calc(.0 * var( --spacer));
-    display: block;
-    justify-content:center;
-    align-items:center;
-    color: var(--high-contrast-color);
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: calc(3*var(--radius));
-}
-
-.email svg  {
-  padding: calc(.5 * var( --spacer));
-
-  /* width: 40px; */
-  /* height: 40px; */
-  /* display: block; */
-}
-
-/* .social:hover{
-    background-color: var(--low-contrast-color);
-} */
-
-/* 
-.tab {
-    width: 56px;
-    height: 36px;
-}
-
-.email:hover { 
-    background-color: var(--high-contrast-color);
-}
-
-.github:hover {
-    background-color: var(--high-contrast-color);
-}
-
-.instagram:hover  {
-    background-color: var(--high-contrast-color);
-}
-
-.youtube:hover {
-    background-color: var(--high-contrast-color);
-}
-
-.soundcloud:hover {
-    background-color: var(--high-contrast-color);
-} */
-/* Keep layout independent of external normalization and intrinsic video sizes. */
-header, .media-scroller {
-    box-sizing: border-box;
-    width: 100%;
-}
 .project-link {
+    position: relative;
     display: block;
     min-width: 0;
     border-radius: var(--radius);
 }
-.project-link .media-element {
-    display: block;
-    width: 100%;
-    animation: none;
-}
-.back-btn {
-    color: var(--high-contrast-color);
-    text-decoration: none;
-    padding: var(--spacer) 0;
-}
-.back-btn:hover { text-decoration: underline; }
-.project-link:focus-visible, .back-btn:focus-visible {
+.project-link:focus-visible {
     outline: 2px solid var(--high-contrast-color);
     outline-offset: 4px;
 }
-.media-container, .media-fullscreen {
-    min-width: 0;
-    height: auto;
-}
-
-.media-fullscreen {
-    grid-template-columns: minmax(0, 1fr);
-}
-.video-formater {
-    width: 100%;
-    max-width: 100%;
-}
-.media-fullscreen .video-placeholder {
-    display: block;
-    box-sizing: border-box;
-    width: min(85%, 100vh);
-    width: min(85%, 100dvh);
-    height: auto;
-    aspect-ratio: 4 / 3;
-    max-width: 85%;
-    max-height: 75vh;
-    max-height: 75dvh;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.media-fullscreen .player:hover {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-/* Project name on each home card: fades in from the bottom on hover or keyboard focus. */
-.project-link {
-    position: relative;
-}
 .project-name {
     position: absolute;
-    /* Overlaps the card's bottom edge by a pixel (clipped by the card) so no seam can show under it. */
+    /* 1px past the card's edge, so no seam shows under it. */
     inset: auto 0 -1px 0;
     padding: 1.1em var(--spacer) calc(var(--spacer) + 1px);
     border-radius: 0 0 var(--radius) var(--radius);
-    /* The shade's height follows the text size (em), and it is dark enough for white text on
-       bright thumbnails; eased stops melt it into the image with no visible top edge. */
     background: linear-gradient(to bottom,
         rgba(0, 0, 0, 0) 0%,
         rgba(0, 0, 0, 0.04) 35%,
@@ -795,7 +218,6 @@ header, .media-scroller {
     transition: opacity .3s ease, transform .4s cubic-bezier(.2, 0, 0, 1);
     pointer-events: none;
 }
-/* Card titles grow with the screen: 1rem on phones, 1.2rem from tablets up. */
 @media (min-width: 760px) {
     .project-name { font-size: 1.1rem; }
 }
@@ -805,28 +227,13 @@ header, .media-scroller {
     transform: none;
 }
 
-/* Home page is laid out in screen-tall pages of whole card rows (main.ts adds the spacing and marks
-   the first cards of each page); scrolling snaps one page at a time. */
+/* Home: pages of cards that snap one at a time (main.ts sets the spacing and adds the .page-snap markers). */
 html.page-home {
     scroll-snap-type: y mandatory;
-    /* The page itself scrolls here, so hide its scrollbar like body's. */
     scrollbar-width: none;
 }
 html.page-home::-webkit-scrollbar {
     display: none;
-}
-/* Only hover effects animate on cards; page spacing (margin) must apply instantly. */
-.page-home .project-link, .page-home .project-link:hover {
-    transition: transform .3s ease, box-shadow .3s ease;
-}
-/* The thumbnail covers the card completely, so the inherited backdrop blur adds nothing; while the
-   card is lifted on hover its separately drawn layer could show as a line under the image. */
-.page-home .project-link {
-    backdrop-filter: none;
-}
-.page-home .project-link.page-start {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
 }
 /* body would otherwise be its own (non-scrolling) scroll container and swallow the snap points;
    clip still hides sideways overflow without making it one. */
@@ -834,8 +241,38 @@ html.page-home::-webkit-scrollbar {
     overflow-x: clip;
     overflow-y: visible;
 }
+/* The screen with its bars tucked away, for main.ts to size the home pages. 100lvh, so a phone's address bar never changes it. */
+.screen-size {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100lvh;
+    visibility: hidden;
+    pointer-events: none;
+}
+/* No backdrop blur: it showed as a line under a lifted card. */
+.page-home .project-link {
+    backdrop-filter: none;
+    box-shadow: 0 4px 14px var(--high-contrast-color-transparent-hover), 0 2px 6px var(--high-contrast-color-transparent);
+}
+/* The fireflies blur on their own canvas, far cheaper on phones than a backdrop blur behind the cards. */
+.page-home canvas {
+    filter: blur(2px);
+}
+.page-home .media-scroller {
+    position: relative;
+}
+/* One invisible, screen-tall marker per page; the page snaps to these, so a lifted card can't move a snap point. */
+.page-snap {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    pointer-events: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
 
-/* Page dots, fixed at the top of the home page. */
 .page-dots {
     position: fixed;
     top: calc(2 * var(--spacer));
@@ -879,8 +316,7 @@ html.page-home::-webkit-scrollbar {
     border-radius: 50%;
 }
 
-/* Home thumbnails that are still downloading stay hidden; slow ones get a black card with a loader,
-   then fade in from black (classes set by the inline script after the cards in index.html). */
+/* Slow thumbnails get a spinner on black, then fade in (classes set by the script in index.html). */
 .project-link.loads-in {
     background: #000;
 }
@@ -909,17 +345,59 @@ html.page-home::-webkit-scrollbar {
     animation: spin .9s linear infinite;
 }
 
-.media-fullscreen .video-placeholder {
+/* Project page, theater layout */
+.page-about {
+    --edge: clamp(1rem, 5dvh, 3rem);
+    /* Room for the title, a button-height gap, the buttons and the edges. */
+    --row-space: calc(2 * var(--edge) + 8rem);
+    --player-width: round(down, min(100vw - 2 * var(--page-inset), calc((100dvh - var(--row-space)) * 4 / 3)), 4px);
+}
+/* Exactly one screen tall: the title sits under the video and the buttons hug the bottom. */
+.media-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 100dvh;
+}
+.media-fullscreen {
+    display: grid;
+    flex: 1;
+    width: 100%;
+    max-width: 100dvw;
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    row-gap: var(--spacer);
+    padding: var(--edge) 0;
+}
+.video-placeholder {
     position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: var(--player-width);
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+    border-radius: var(--radius);
     background: #000;
+    box-shadow: 0 6px 20px var(--high-contrast-color-transparent-hover), 0 3px 10px var(--high-contrast-color-transparent-hover);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .video-placeholder video {
     display: block;
-    /* 1px bigger on every side, clipped by the rounded frame, so no black edge shows on half-pixel positions */
+    /* 1px bigger all round and clipped by the frame, so no black edge shows on a half-pixel position. */
     position: absolute;
     inset: -1px;
     width: calc(100% + 2px);
     height: calc(100% + 2px);
+    /* open-props normalize caps videos at 100% wide. */
+    max-inline-size: none;
     object-fit: cover;
     opacity: 0;
     transition: opacity .6s ease;
@@ -947,7 +425,6 @@ html.page-home::-webkit-scrollbar {
     to { transform: rotate(360deg); }
 }
 
-/* Sound toggle: the waves draw in when unmuted, the cross draws in when muted. */
 .mute-toggle {
     position: absolute;
     right: var(--spacer);
@@ -959,18 +436,18 @@ html.page-home::-webkit-scrollbar {
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: rgba(0, 0, 0, .45);
+    background: rgba(125, 125, 125,.3);
     backdrop-filter: blur(6px);
     color: #efefef;
     cursor: pointer;
     transition: background .2s ease, transform .2s ease;
 }
 .mute-toggle:hover {
-    background: rgba(0, 0, 0, .65);
+    background: rgba(100, 100, 100, .5);
     transform: scale(1.06);
 }
 .mute-toggle:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid #efefef;
     outline-offset: 2px;
 }
 .mute-toggle svg {
@@ -986,7 +463,7 @@ html.page-home::-webkit-scrollbar {
     fill: currentColor;
 }
 .mute-toggle .wave, .mute-toggle .cross {
-    /* The gap is longer than the path, so a hidden stroke leaves no round-cap dot at its end. */
+    /* The gap is longer than the path, so a hidden stroke leaves no dot. */
     stroke-dasharray: 1 2;
     transition: stroke-dashoffset .25s ease;
 }
@@ -1005,46 +482,7 @@ html.page-home::-webkit-scrollbar {
     transition-delay: .15s;
 }
 
-/* Project page, theater layout */
-.page-about {
-    /* Space above the video and below the buttons. */
-    --edge: clamp(1rem, 5dvh, 3rem);
-    /* Room the description needs: title, a button-height gap, the buttons, plus the edges. */
-    --row-space: calc(2 * var(--edge) + 8rem);
-    --player-width: round(down, min(85vw, calc((100dvh - var(--row-space)) * 4 / 3)), 4px);
-}
-/* The page is exactly one screen tall. The description fills whatever is left under the video,
-   so the title sits under the video and the buttons hug the bottom. */
-.page-about .media-container {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-}
-.page-about .media-fullscreen {
-    flex: 1;
-    min-height: 0;
-    grid-template-rows: auto 1fr;
-    margin: 0;
-    padding: var(--edge) 0;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    row-gap: var(--spacer);
-    margin-left: 0;
-}
-.page-about .video-formater {
-    max-width: none;
-    width: auto;
-    margin: 0;
-    padding: 0;
-}
-.page-about .media-fullscreen .video-placeholder {
-    width: var(--player-width);
-    max-width: none;
-    max-height: none;
-    margin-left: auto;
-    margin-right: auto;
-}
-.page-about .desc {
+.desc {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
@@ -1052,22 +490,21 @@ html.page-home::-webkit-scrollbar {
         "back repo";
     grid-template-rows: auto 1fr;
     align-items: end;
-    gap: var(--spacer);
-    /* At least one empty row, the height of a button, between the title and the buttons. */
-    row-gap: 2.5rem;
     align-self: stretch;
+    gap: var(--spacer);
+    /* At least a button's height between the title and the buttons. */
+    row-gap: 2.5rem;
     width: var(--player-width);
-    max-width: none;
-    padding: 0;
-    backdrop-filter: none;
+    max-height: max-content;
+    color: var(--high-contrast-color);
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.page-about .desc:hover {
-    transform: none;
-}
-.page-about .project-title { grid-area: title; align-self: start; }
-.page-about .back-link { grid-area: back; }
-.page-about .repo-link { grid-area: repo; }
-.page-about .desc .pill { justify-content: center; }
+.project-title { grid-area: title; align-self: start; }
+.back-link { grid-area: back; }
+.repo-link { grid-area: repo; }
+.desc .pill { justify-content: center; }
 .project-title {
     margin: 0;
     max-inline-size: none;
@@ -1077,51 +514,6 @@ html.page-home::-webkit-scrollbar {
     font-weight: normal;
     color: var(--high-contrast-color);
 }
-/* Phones held sideways: video on the left, an equal-sized half on the right with the title on top
-   and the buttons stacked at the bottom. */
-@media (orientation: landscape) and (max-height: 500px) {
-    .page-about {
-        --edge: max(var(--spacer), env(safe-area-inset-left), env(safe-area-inset-right));
-        --player-width: round(down, min(calc((100vw - 3 * var(--edge)) / 2), calc((100dvh - 2 * var(--edge)) * 4 / 3)), 4px);
-    }
-    .page-about .media-fullscreen {
-        grid-template-columns: auto auto;
-        grid-template-rows: auto;
-        place-content: center;
-        align-items: center;
-        column-gap: var(--edge);
-        padding: var(--edge);
-    }
-    .page-about .desc {
-        height: calc(var(--player-width) * 3 / 4);
-        grid-template-columns: 1fr;
-        grid-template-areas: "title" "." "back" "repo";
-        grid-template-rows: auto 1fr auto auto;
-        row-gap: var(--spacer);
-        align-self: center;
-    }
-    .page-about .project-title { 
-        grid-area: title; 
-        align-self: start; 
-        padding-top:1rem;
-        padding-bottom:0rem;
-    }
-    .pill {
-        margin-left: 1rem;
-        margin-right: 1rem;
-        gap: .45rem;
-        padding: .55rem 1rem;
-        display: inline-flex;
-
-        /* 
-        align-items: center;
-        gap: .45rem;
-        border-radius: 999px;
-        white-space: nowrap;
-        color: var(--high-contrast-color);
-        font-size: .95rem; */
-    }
-}
 .pill {
     display: inline-flex;
     align-items: center;
@@ -1130,11 +522,11 @@ html.page-home::-webkit-scrollbar {
     border-radius: 999px;
     white-space: nowrap;
     color: var(--high-contrast-color);
-    font-size: .95rem;
+    font-size: 1rem;
 }
 .pill svg {
-    width: 1rem;
-    height: 1rem;
+    width: 1.25rem;
+    height: 1.25rem;
 }
 .back-link svg {
     fill: none;
@@ -1143,20 +535,38 @@ html.page-home::-webkit-scrollbar {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-/* A button with nowhere to go keeps its shape, shadow and hover lift; only its colour is greyed out.
-   It has no href, so clicking it does nothing. */
+/* No repo: the button keeps its shape and lift, only greyed out (no href, so it goes nowhere). */
 .pill[aria-disabled="true"] {
     color: var(--low-contrast-color);
-    /* cursor: not-allowed; */
 }
-
-@media (prefers-reduced-motion: reduce) {
-    @view-transition { navigation: none; }
-    .fade-in { animation: none; }
-    .video-placeholder { view-transition-name: none; }
-    .project-name, .video-placeholder video, .mute-toggle, .mute-toggle path, .project-link.loads-in .media-element, .page-dots button::before { transition: none; }
-    .btn, .btn:hover, .media-fullscreen .player, .media-fullscreen .player:hover {
-        transition: none;
-        transform: none;
+/* A phone held sideways: the video on the left, and an equal half on the right with the title and stacked buttons. */
+@media (orientation: landscape) and (max-height: 400px) {
+    .page-about {
+        --edge: max(var(--spacer), env(safe-area-inset-left), env(safe-area-inset-right));
+        --player-width: round(down, min(calc((100vw - 3 * var(--edge)) / 2), calc((100dvh - 2 * var(--edge)) * 4 / 3)), 4px);
+    }
+    .media-fullscreen {
+        grid-template-columns: auto auto;
+        grid-template-rows: auto;
+        place-content: center;
+        align-items: center;
+        column-gap: var(--edge);
+        padding: var(--edge);
+    }
+    .desc {
+        height: calc(var(--player-width) * 3 / 4);
+        grid-template-columns: 1fr;
+        grid-template-areas: "." "title" "back" "repo";
+        grid-template-rows: 1fr auto auto auto;
+        row-gap: var(--spacer);
+        align-self: center;
+    }
+    .project-title {
+        padding-top: 1rem;
+        padding-bottom: 0;
+    }
+    .pill {
+        margin-left: 1rem;
+        margin-right: 1rem;
     }
 }
